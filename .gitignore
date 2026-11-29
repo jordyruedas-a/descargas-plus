@@ -1,0 +1,12 @@
+node_modules/
+package-lock.json
+dist/
+perfil*/
+salida/
+*.log
+__pycache__/
+.venv/
+ayudante/config.json
+pruebas/*.png
+pruebas/frases.json
+pruebas/traducido*.txt

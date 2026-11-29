@@ -1,0 +1,13 @@
+{
+  "name": "descargas-plus",
+  "private": true,
+  "description": "Pruebas automáticas (Playwright en Chromium, Selenium en Firefox).",
+  "scripts": {
+    "prueba": "node pruebas/popup.js pruebas",
+    "prueba:firefox": "node pruebas/firefox.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.0",
+    "selenium-webdriver": "^4.38.0"
+  }
+}

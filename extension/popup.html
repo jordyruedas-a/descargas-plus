@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Descargas+</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <img class="logo" src="icons/logo.svg" alt="" width="36" height="36">
+      <div class="titulo">
+        <h1>Descargas+</h1>
+        <p>YouTube a MP3 y MP4</p>
+      </div>
+      <span class="estado" id="estado" hidden><span class="punto"></span><span id="estado-txt"></span></span>
+    </header>
+
+    <!-- Mensajes: ayudante apagado, permisos, página que no es de YouTube -->
+    <section class="vacio" id="vacio" hidden>
+      <div class="vacio-icono" id="vacio-icono"></div>
+      <p class="vacio-titulo" id="vacio-titulo"></p>
+      <p class="vacio-texto" id="vacio-texto"></p>
+      <button type="button" class="primario" id="permiso" hidden>Dar permiso</button>
+    </section>
+
+    <p class="aviso" id="aviso" role="alert" hidden></p>
+
+    <section class="tarjeta" id="video" hidden>
+      <div class="portada">
+        <img id="miniatura" alt="">
+        <span class="sello" id="sello" hidden></span>
+        <p class="portada-titulo" id="video-titulo"></p>
+      </div>
+      <div class="opciones">
+        <button type="button" class="opcion" data-formato="mp3" data-que="video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+          <span class="opcion-txt"><b>MP3</b><small>Audio con portada</small></span>
+          <span class="chip">Recomendado</span>
+        </button>
+        <button type="button" class="opcion" data-formato="mp4" data-que="video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg>
+          <span class="opcion-txt"><b>MP4</b><small>Video hasta 1080p</small></span>
+          <span class="chip">Recomendado</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="tarjeta lista" id="lista" hidden>
+      <div class="lista-cabeza">
+        <span class="lista-icono">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11M4 11h11M4 16h7"/><path d="M17 13v7m-3-3 3 3 3-3"/></svg>
+        </span>
+        <div class="lista-datos">
+          <p class="lista-titulo" id="lista-titulo">Leyendo la lista…</p>
+          <p class="lista-cuenta" id="lista-cuenta"></p>
+        </div>
+      </div>
+      <div class="lista-botones">
+        <button type="button" class="primario" data-formato="mp3" data-que="lista">Bajar lista en MP3</button>
+        <button type="button" class="secundario" data-formato="mp4" data-que="lista">MP4</button>
+      </div>
+    </section>
+
+    <section class="descargas" id="trabajos" hidden>
+      <div class="fila">
+        <span class="etiqueta">Descargas</span>
+        <span class="etiqueta tenue">4 a la vez</span>
+      </div>
+      <ul id="lista-trabajos"></ul>
+    </section>
+
+    <footer class="pie" id="pie" hidden>
+      <button type="button" class="fantasma" data-abrir="mp3">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+        Música
+      </button>
+      <button type="button" class="fantasma" data-abrir="mp4">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+        Videos
+      </button>
+    </footer>
+  </main>
+
+  <!-- Íconos que popup.js clona (sin innerHTML) -->
+  <template id="i-mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></template>
+  <template id="i-mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg></template>
+  <template id="i-listo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></template>
+  <template id="i-error"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 3.5v.01"/><circle cx="12" cy="12" r="9"/></svg></template>
+  <template id="i-apagado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg></template>
+  <template id="i-youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg></template>
+  <template id="i-llave"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3"/></svg></template>
+
+  <script src="cookies.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

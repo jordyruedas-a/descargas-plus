@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Descargas+ YouTube",
+  "version": "1.2.0",
+  "description": "Descarga canciones en MP3 (con portada, título y artista), videos en MP4 y listas completas de YouTube.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "96": "icons/96.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "cookies"
+  ],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "http://127.0.0.1:39871/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "cookies.js",
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "Descargas+ YouTube",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "descargas-yt@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "authenticationInfo"
+        ]
+      }
+    }
+  }
+}
