@@ -11,7 +11,7 @@ const version = require('../extension/manifest.json').version;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 (async () => {
-  const opt = new firefox.Options()
+  const opt = new firefox.Options().setBinary('C:/Program Files/Mozilla Firefox/firefox.exe')
     .windowSize({ width: 420, height: 900 });
   // UUID fijo para poder abrir moz-extension://<uuid>/popup.html
   const UUID = '0d3e6c1a-5b2f-4c7e-9a10-2f6b8d4e7c11';
@@ -21,7 +21,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   process.env.MOZ_REMOTE_ALLOW_SYSTEM_ACCESS = '1';
   const d = await new Builder().forBrowser('firefox').setFirefoxOptions(opt).build();
   try {
-    const id = await d.installAddon(path.resolve(__dirname, '../extension'), true);
+    const id = await d.installAddon(path.resolve(__dirname, `../dist/descargas-yt-${version}.xpi`), true);
     await d.setContext(firefox.Context.CHROME);
     await d.executeScript(`gBrowser.selectedBrowser.loadURI(Services.io.newURI(arguments[0]),
       { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() })`,

@@ -3,7 +3,7 @@
 // Simula la pestaña activa (un video dentro de una lista) y la lista de descargas; /info es real
 // (el ayudante debe estar corriendo).
 const path = require('path');
-const { chromium } = require('playwright');
+const { chromium } = require(process.env.USERPROFILE + '/.claude/skills/playwright-skill/node_modules/playwright');
 
 const EXT = path.resolve(__dirname, '../extension');
 const SALIDA = process.argv[2] || __dirname;
@@ -31,8 +31,9 @@ function simular({ url, trabajos, apagado }) {
 }
 
 (async () => {
+  const exe = path.join(process.env.LOCALAPPDATA, 'ms-playwright/chromium-1255/chrome-win64/chrome.exe');
   const ctx = await chromium.launchPersistentContext(path.join(SALIDA, 'perfil'), {
-    headless: false, executablePath: process.env.CHROMIUM || undefined, viewport: { width: 372, height: 900 }, deviceScaleFactor: 2,
+    headless: false, executablePath: exe, viewport: { width: 372, height: 900 }, deviceScaleFactor: 2,
     args: ['--disable-extensions-except=' + EXT, '--load-extension=' + EXT],
   });
   const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent('serviceworker');
