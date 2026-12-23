@@ -7,6 +7,26 @@ Extensión (Chrome, Opera, Edge, Firefox) + ayudante local para descargar de You
 - **Listas completas** (incluso privadas, como "Sunday" o "Study"): cada lista en su propia carpeta;
   si vuelves a bajar la lista, solo descarga las canciones nuevas.
 
+
+<!-- demo -->
+<p align="center"><img src="docs/portada.png" alt="Descargas+ YouTube" width="720"></p>
+
+## Así se ve
+
+| Ayudante apagado | Fuera de YouTube | Un video detectado |
+|---|---|---|
+| <img src="docs/ayudante-apagado.png" alt="La extensión avisa que el ayudante está apagado" width="260"> | <img src="docs/fuera-de-youtube.png" alt="Pide abrir un video o lista de YouTube" width="260"> | <img src="docs/sin-descargas.png" alt="Video con botones MP3 y MP4" width="260"> |
+
+**Una lista completa con su progreso de descarga:**
+
+<img src="docs/video-en-lista.png" alt="Lista de YouTube descargándose" width="300">
+
+### Paso a paso
+1. Enciende el ayudante (`Encender ayudante.bat`); el aviso del menú cambia de *Apagado* a *Listo*.
+2. Abre un video o una lista de YouTube y pulsa el icono de Descargas+.
+3. Elige **MP3** (con portada, título y artista) o **MP4** (hasta 1080p) y sigue el progreso en el mismo menú.
+<!-- /demo -->
+
 ## Cómo funciona
 
 ```
