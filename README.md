@@ -72,3 +72,45 @@ Para cambiarlas crea `ayudante\config.json`:
 - Popup dice "El ayudante está apagado": abre `ayudante\iniciar.vbs`.
 - Errores raros de YouTube: reinicia el ayudante (se actualiza yt-dlp solo). Registro en `ayudante\servidor.log`.
 - Probar a mano sin actualizar: `ayudante\.venv\Scripts\python.exe ayudante\servidor.py --sin-actualizar`
+
+<!-- readme-completo -->
+
+## Requisitos
+
+- Windows 10 u 11 con conexión a internet (para la primera instalación).
+
+## Uso
+
+Con el ayudante encendido, abre un video de YouTube y usa el botón de la extensión para bajar MP3 (con portada y artista) o MP4.
+
+## Cómo funciona (diagrama)
+
+```mermaid
+flowchart LR
+  A[Extension] -->|127.0.0.1:39871| B[ayudante/servidor.py]
+  B --> C[yt-dlp + ffmpeg]
+  C --> D[(Carpeta de descargas)]
+```
+
+## Pruebas
+
+`npm run prueba` y `prueba:firefox` (requieren `npm install`).
+
+## Diagnóstico
+
+El instalador guarda un registro en `instalacion.log` (versión de Windows, pasos y errores) y, si algo falla, lo copia al portapapeles listo para pegar. No incluye contraseñas ni datos personales.
+
+## Licencia
+
+MIT, ver [`LICENSE`](LICENSE).
+
+<!-- instalador -->
+## Instalación en una PC nueva (sin Claude ni nada previo)
+
+1. Descarga el repositorio (`Code` → `Download ZIP`, descomprime) o clónalo con `git clone`.
+2. Haz doble clic en **`Instalar.bat`**.
+3. Espera a que termine: prepara todo lo que necesita (herramientas, librerías y configuración) y deja el proyecto listo.
+
+Si algo falla, el instalador copia solo un **diagnóstico** al portapapeles (versión, sistema y registro de la instalación, sin datos personales). Pégalo en el chat para que te ayuden. El registro completo queda en `instalacion.log`.
+
+Requisitos: Windows 10/11 con internet. Todo lo demás lo instala el propio `Instalar.bat` (usa `winget`).
